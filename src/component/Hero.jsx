@@ -1,4 +1,4 @@
-import ME from "../assets/me.JPG";
+import ME from "../assets/me.jpg";
 import { useEffect, useRef } from "react";
 
 import {
