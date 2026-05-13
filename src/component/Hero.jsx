@@ -282,17 +282,19 @@ const Hero = () => {
             }}
           >
             {[
-              { icon: <FaGithub />, link: "#" },
-              { icon: <FaLinkedin />, link: "#" },
-              { icon: <FaXTwitter />, link: "#" },
-              { icon: <FaWhatsapp />, link: "#" },
+              { icon: <FaGithub />, link: "https://github.com/Azuka-ekene" },
+              { icon: <FaLinkedin />, link: "https://www.linkedin.com/in/ekenedilichukwu-azuka-445864351" },
+              { icon: <FaXTwitter />, link: "https://x.com/socialmediabby" },
+              { icon: <FaWhatsapp />, link: "https://wa.me/2348037203442" },
             ].map((s, i) => (
               <a
                 key={i}
                 href={s.link}
+                target="_blank"
+                rel="noopener noreferrer"
                 style={{ color: "#6b7280", fontSize: "0.95rem" }}
-                onMouseEnter={(e) => (e.target.style.color = "#1aab74")}
-                onMouseLeave={(e) => (e.target.style.color = "#6b7280")}
+                onMouseEnter={(e) => (e.currentTarget.style.color = "#1aab74")}
+                onMouseLeave={(e) => (e.currentTarget.style.color = "#6b7280")}
               >
                 {s.icon}
               </a>
