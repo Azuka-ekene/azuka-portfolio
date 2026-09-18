@@ -1,233 +1,115 @@
-import { FaGithub, FaLinkedin, FaXTwitter, FaWhatsapp } from "react-icons/fa6";
-import { useEffect, useRef, useState } from "react";
+import {
+  FaGithub,
+  FaLinkedinIn,
+  FaXTwitter,
+  FaWhatsapp,
+} from "react-icons/fa6";
 
-const SEA = "#1aab74";
+import { FiArrowUpRight } from "react-icons/fi";
+import { Link } from "react-router-dom";
 
 const socials = [
-  { icon: <FaGithub />,   href: "https://github.com/Azuka-ekene",   label: "GitHub" },
-  { icon: <FaLinkedin />, href: "https://www.linkedin.com/in/ekenedilichukwu-azuka-445864351", label: "LinkedIn" },
-  { icon: <FaXTwitter />, href: "https://x.com/socialmediabby",      label: "Twitter / X" },
-  { icon: <FaWhatsapp />, href: "https://wa.me/2348037203442",        label: "WhatsApp" },
+  {
+    icon: <FaGithub />,
+    href: "https://github.com/Azuka-ekene",
+    label: "GitHub",
+  },
+  {
+    icon: <FaLinkedinIn />,
+    href: "https://www.linkedin.com/in/ekenedilichukwu-azuka-445864351",
+    label: "LinkedIn",
+  },
+  {
+    icon: <FaXTwitter />,
+    href: "https://x.com/socialmediabby",
+    label: "X",
+  },
+  {
+    icon: <FaWhatsapp />,
+    href: "https://wa.me/2348037203442",
+    label: "WhatsApp",
+  },
 ];
 
 const Footer = () => {
-  const ref = useRef(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setVisible(true); },
-      { threshold: 0.2 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <footer
-      ref={ref}
-      style={{
-        backgroundColor: "#000",
-        borderTop: "1px solid rgba(26,171,116,0.15)",
-        padding: "4rem 5rem 2.5rem",
-        position: "relative",
-        overflow: "hidden",
-      }}
-    >
-      {/* Glow */}
-      <div
-        aria-hidden="true"
-        style={{
-          position: "absolute",
-          bottom: 0,
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "600px",
-          height: "200px",
-          background: "radial-gradient(ellipse at bottom, rgba(26,171,116,0.06) 0%, transparent 70%)",
-          pointerEvents: "none",
-        }}
-      />
+    <footer className="footer">
+      <div className="footer-container">
 
-      <div
-        style={{
-          maxWidth: "1100px",
-          margin: "0 auto",
-          display: "flex",
-          flexDirection: "column",
-          gap: "3rem",
-        }}
-      >
-        {/* Top row */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            opacity: visible ? 1 : 0,
-            transform: visible ? "translateY(0)" : "translateY(24px)",
-            transition: "opacity 0.7s ease, transform 0.7s ease",
-          }}
-        >
-          {/* Left — CTA */}
-          <div style={{ maxWidth: "400px" }}>
-            <p
-              style={{
-                fontFamily: "'DM Mono', monospace",
-                fontSize: "0.62rem",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: SEA,
-                marginBottom: "0.8rem",
-              }}
-            >
-              Open to work
+        {/* MAIN CTA */}
+
+        <div className="footer-main">
+
+          <div className="footer-cta">
+            <p className="footer-label">
+              AVAILABLE FOR OPPORTUNITIES
             </p>
-            <h3
-              style={{
-                fontFamily: "'Bebas Neue', sans-serif",
-                fontSize: "clamp(2rem, 3.5vw, 3.2rem)",
-                color: "#fff",
-                margin: "0 0 1rem 0",
-                letterSpacing: "0.03em",
-                lineHeight: 0.95,
-              }}
+
+            <h2>
+              Have a project
+              <span>or opportunity?</span>
+            </h2>
+
+            <p className="footer-description">
+              I'm open to frontend development, DevOps roles,
+              collaborations, and interesting projects.
+            </p>
+
+            <Link
+              to="/hire-me"
+              className="footer-contact-button"
             >
-              Let's build something
-              <br />
-              <span style={{ color: SEA }}>extraordinary.</span>
-            </h3>
-            <a
-              href="mailto:azukaekene03@gmail.com"
-              style={{
-                display: "inline-block",
-                fontFamily: "'DM Mono', monospace",
-                fontSize: "0.65rem",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                backgroundColor: SEA,
-                color: "#000",
-                padding: "11px 28px",
-                border: `2px solid ${SEA}`,
-                borderRadius: "2px",
-                textDecoration: "none",
-                fontWeight: 500,
-                transition: "background 0.3s, color 0.3s",
-              }}
-              onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = "transparent";
-                e.currentTarget.style.color = SEA;
-              }}
-              onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = SEA;
-                e.currentTarget.style.color = "#000";
-              }}
-            >
-              Hire Me →
-            </a>
+              Let's talk
+              <FiArrowUpRight />
+            </Link>
           </div>
 
-          {/* Right — contact + socials */}
-          <div
-            style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "flex-end",
-              gap: "1.2rem",
-            }}
-          >
-            <div
-              style={{
-                fontFamily: "'DM Mono', monospace",
-                fontSize: "0.67rem",
-                color: "#6b7280",
-                letterSpacing: "0.06em",
-                lineHeight: 1.9,
-                textAlign: "right",
-              }}
-            >
-              <p style={{ margin: 0 }}>
-                <span style={{ color: SEA }}>E</span> azukaekene03@gmail.com
-              </p>
-              <p style={{ margin: 0 }}>
-                <span style={{ color: SEA }}>T</span> +234 8037203442
-              </p>
-            </div>
 
-            <div style={{ display: "flex", gap: "1.2rem" }}>
-              {socials.map((s) => (
+          {/* CONTACT + SOCIALS */}
+
+          <div className="footer-connect">
+            <p className="footer-connect-title">
+              GET IN TOUCH
+            </p>
+
+            <a
+              href="mailto:azukaekene03@gmail.com"
+              className="footer-email"
+            >
+              azukaekene03@gmail.com
+            </a>
+
+            <div className="footer-socials">
+              {socials.map((social) => (
                 <a
-                  key={s.label}
-                  href={s.href}
+                  key={social.label}
+                  href={social.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={s.label}
-                  style={{
-                    color: "#4b5563",
-                    fontSize: "1.05rem",
-                    display: "flex",
-                    transition: "color 0.25s ease, transform 0.25s ease",
-                  }}
-                  onMouseEnter={(e) => {
-                    e.currentTarget.style.color = SEA;
-                    e.currentTarget.style.transform = "translateY(-3px)";
-                  }}
-                  onMouseLeave={(e) => {
-                    e.currentTarget.style.color = "#4b5563";
-                    e.currentTarget.style.transform = "translateY(0)";
-                  }}
+                  aria-label={social.label}
+                  title={social.label}
                 >
-                  {s.icon}
+                  {social.icon}
                 </a>
               ))}
             </div>
           </div>
+
         </div>
 
-        {/* Divider */}
-        <div
-          style={{
-            width: "100%",
-            height: "1px",
-            background: "linear-gradient(to right, rgba(26,171,116,0.3), transparent)",
-            opacity: visible ? 1 : 0,
-            transition: "opacity 0.9s 0.2s ease",
-          }}
-        />
 
-        {/* Bottom row */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            opacity: visible ? 1 : 0,
-            transition: "opacity 0.7s 0.3s ease",
-          }}
-        >
-          <p
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "0.6rem",
-              color: "#374151",
-              letterSpacing: "0.1em",
-              margin: 0,
-            }}
-          >
-            © 2025 — Azuka Ekenedilichukwu
+        {/* BOTTOM */}
+
+        <div className="footer-bottom">
+          <p>
+            © 2026 Azuka Ekenedilichukwu
           </p>
-          <p
-            style={{
-              fontFamily: "'DM Mono', monospace",
-              fontSize: "0.6rem",
-              color: "#374151",
-              letterSpacing: "0.1em",
-              margin: 0,
-            }}
-          >
-            Built with React + Vite
+
+          <p>
+            Frontend Developer + DevOps Engineer
           </p>
         </div>
+
       </div>
     </footer>
   );

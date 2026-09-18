@@ -5,12 +5,16 @@ import Projects from "../component/Projects";
 
 const Home = () => {
   return (
-    <div style={{ backgroundColor: "#000" }}>
+    <>
       <NavBar />
-      <Hero />
-      <Projects />
+
+      <main>
+        <Hero />
+        <Projects />
+      </main>
+
       <Footer />
-    </div>
+    </>
   );
 };
 
